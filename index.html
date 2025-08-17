@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f2f5;
+    }
+    .container {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    input, button {
+        padding: 10px;
+        margin: 5px;
+        font-size: 16px;
+    }
+    #password {
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Password Generator</h1>
+    <input type="number" id="length" placeholder="Password length" min="1">
+    <br>
+    <button onclick="generatePassword()">Generate Password</button>
+    <button onclick="copyPassword()">Copy Password</button>
+    <div id="password"></div>
+</div>
+
+<script>
+let lastPassword = "";
+
+function generatePassword() {
+    const length = parseInt(document.getElementById("length").value);
+    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{};:,.<>?/";
+    let password = "";
+    for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        password += chars[randomIndex];
+    }
+    lastPassword = password;
+    document.getElementById("password").textContent = "Generated password: " + password;
+}
+
+function copyPassword() {
+    if (lastPassword === "") return alert("No password generated yet!");
+    navigator.clipboard.writeText(lastPassword)
+        .then(() => alert("Password copied to clipboard!"))
+        .catch(() => alert("Failed to copy password."));
+}
+</script>
+</body>
+</html>
